@@ -5,13 +5,13 @@ metadata:
   namespace: nginx
   annotations:
     nginx.ingress.kubernetes.io/use-regex: "true"
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   ingressClassName: nginx
   rules:
   - http:
       paths:
-      - path: /nginx(/|$)(.*)
+      - path: /nginx
         pathType: ImplementationSpecific
         backend:
           service:
@@ -19,10 +19,10 @@ spec:
             port:
               number: 80
 
-      - path: /python(/|$)(.*)
+      - path: /python
         pathType: ImplementationSpecific
         backend:
           service:
             name: python-service
             port:
-              number: 8000
+              number: 5000
